@@ -30,6 +30,8 @@ class RequiredFilesPlugin extends GenericPlugin {
 			return true;
 		}
 
+		$this->_refreshLocaleCache();
+
 		if ($success && $this->getEnabled($mainContextId)) {
 			HookRegistry::register('SubmissionHandler::saveSubmit', array($this, 'handleSaveSubmit'));
 			HookRegistry::register('TemplateManager::fetch', array($this, 'handleTemplateFetch'));
@@ -321,5 +323,47 @@ class RequiredFilesPlugin extends GenericPlugin {
 		}
 
 		return false;
+	}
+
+	/**
+	 * English fallback: the English file goes FIRST so OJS searches it last,
+	 * and anything the active locale lacks comes from English instead of ##key##.
+	 */
+	public function getLocaleFilename($locale) {
+		$files = (array) parent::getLocaleFilename($locale);
+		$english = $this->getPluginPath() . '/locale/en_US/locale.po';
+		if ($locale !== 'en_US' && file_exists($english)) {
+			array_unshift($files, $english);
+		}
+		return $files;
+	}
+
+	/**
+	 * Delete compiled locale caches when this plugin's .po files change,
+	 * so new or updated keys appear immediately after a package install
+	 * even when the package files carry an older timestamp.
+	 */
+	private function _refreshLocaleCache() {
+		$dir = $this->getPluginPath() . '/locale';
+		$files = array();
+		foreach ((array) @scandir($dir) as $locale) {
+			if ($locale !== '.' && $locale !== '..' && is_file("$dir/$locale/locale.po")) {
+				$files[] = "$dir/$locale/locale.po";
+			}
+		}
+		$signature = '';
+		foreach ($files as $file) {
+			$signature .= $file . ':' . filesize($file) . ':' . filemtime($file) . ';';
+		}
+		$signature = md5($signature);
+		import('lib.pkp.classes.cache.CacheManager');
+		$cacheDir = CacheManager::getFileCachePath();
+		$marker = $cacheDir . DIRECTORY_SEPARATOR . 'requiredFiles' . DIRECTORY_SEPARATOR . 'locale-files.txt';
+		if (@file_get_contents($marker) === $signature) return;
+		foreach ($files as $file) {
+			@unlink($cacheDir . DIRECTORY_SEPARATOR . 'fc-locale-' . md5($file) . '.php');
+		}
+		if (!is_dir(dirname($marker))) @mkdir(dirname($marker), 0775, true);
+		@file_put_contents($marker, $signature);
 	}
 }

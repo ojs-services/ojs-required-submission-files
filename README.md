@@ -1,12 +1,8 @@
-# Required Submission Files for OJS 3.3+
+# Required Submission Files for OJS 3.3
 
 A generic plugin for [Open Journal Systems (OJS)](https://pkp.sfu.ca/software/ojs/) that allows journal editors to enforce mandatory file uploads during article submission.
 
-**[Türkçe](#tr)** | **[English](#en)**
-
----
-
-<a name="en"></a>
+**[Türkçe](README_TR.md)**
 
 ## Why This Plugin?
 
@@ -16,16 +12,17 @@ OJS lets authors skip the file upload step (Step 2) entirely or upload only some
 
 ## Features
 
-- **Per-journal configuration** - Editors select required file types from existing article components via the plugin settings.
-- **Dedicated upload panel** - A required files section appears above the standard OJS file list on Step 2, with per-genre upload slots.
-- **Real-time status badges** - Each required file type shows a clear "Uploaded" or "Not uploaded" status badge.
-- **Auto-upload** - Files begin uploading immediately upon selection, matching standard OJS behavior.
-- **Persistent error banner** - When required files are missing, a non-dismissible error banner lists exactly which file types are needed.
-- **Info banner** - An always-visible banner lists all required file types, turning green when all are satisfied.
-- **Bidirectional sync** - Files uploaded via the required panel appear in the standard OJS file list below, and vice versa. Deletions from either section stay in sync.
-- **Validation bypass protection** - The plugin resets submission progress when required files are missing, preventing authors from bypassing validation through page refresh or direct URL access.
-- **No external dependencies** - Uses only OJS built-in APIs and standard browser APIs.
-- **Multilingual** - Ships with English and Turkish translations.
+- **Per-journal configuration** — Editors select required file types from existing article components via the plugin settings.
+- **Dedicated upload panel** — A required files section appears above the standard OJS file list on Step 2, with per-genre upload slots.
+- **Real-time status badges** — Each required file type shows a clear "Uploaded" or "Not uploaded" status badge.
+- **Auto-upload** — Files begin uploading immediately upon selection, matching standard OJS behavior.
+- **Persistent error banner** — When required files are missing, a non-dismissible error banner lists exactly which file types are needed.
+- **Info banner** — An always-visible banner lists all required file types, turning green when all are satisfied.
+- **Bidirectional sync** — Files uploaded via the required panel appear in the standard OJS file list below, and vice versa. Deletions from either section stay in sync.
+- **Validation bypass protection** — The plugin resets submission progress when required files are missing, preventing authors from bypassing validation through page refresh or direct URL access.
+- **English language fallback** — When the interface language has no translation file, texts appear in English instead of raw `##key##` markers.
+- **No external dependencies** — Uses only OJS built-in APIs and standard browser APIs.
+- **Multilingual** — Ships with English and Turkish translations.
 
 ## Requirements
 
@@ -57,77 +54,23 @@ OJS lets authors skip the file upload step (Step 2) entirely or upload only some
 
 ## Screenshots
 
-**Plugin Settings / Eklenti Ayarlari:**
+**Plugin Settings:**
 
 ![Plugin Settings](screenshots/required_files_settings.png)
 
-**Missing Required Files / Eksik Zorunlu Dosyalar:**
+**Missing Required Files:**
 
 ![Missing Files Validation](screenshots/missing_required_files.png)
 
-**OJS Components / OJS Bilesenleri:**
+**OJS Components:**
 
 ![OJS Components](screenshots/ojs_components.png)
+
+## Troubleshooting
+
+**New or updated texts still show old values or `##key##` after upgrading:**
+Clear the OJS cache (**Administration > Clear Template Cache**) or delete the compiled locale files in `cache/fc-locale-*.php`. The plugin includes automatic cache refresh, but in rare cases (e.g., downgrade then re-install of the same version) a manual clear may be needed.
 
 ## License
 
 This plugin is licensed under the GNU General Public License v3.0. See [LICENSE](LICENSE) for details.
-
----
-
-<a name="tr"></a>
-
-# OJS 3.3+ için Zorunlu Gönderi Dosyaları
-
-[Open Journal Systems (OJS)](https://pkp.sfu.ca/software/ojs/) için makale gönderisi sırasında zorunlu dosya yüklemelerini zorlayan genel eklenti.
-
-## Bu Eklenti Neden Gerekli?
-
-OJS, yazarların dosya yükleme adımını (Adım 2) tamamen atlamasına veya beklenen belgelerin yalnızca bir kısmını yüklemesine izin verir. Bu durum, editörlerin daha sonra takip etmesi gereken eksik gönderilere yol açar ve hakem sürecini yavaşlatır.
-
-**Zorunlu Gönderi Dosyaları** eklentisi, editörlerin hangi makale bileşen türlerinin (örneğin Makale Metni, Üst Yazı, Telif Devir Formu) gönderim öncesi yüklenmesi gerektiğini belirlemesine olanak tanır. Yazarlar, hangi dosyaların gerektiğini ve hangilerinin yüklendiğini gösteren net bir panel görür.
-
-## Özellikler
-
-- **Dergi bazında yapılandırma** - Editörler, eklenti ayarları üzerinden mevcut makale bileşenlerinden zorunlu dosya türlerini seçer.
-- **Özel yükleme paneli** - Adım 2'de standart OJS dosya listesinin üzerinde, tür bazında yükleme alanları içeren bir zorunlu dosyalar bölümü görüntülenir.
-- **Anlık durum rozetleri** - Her zorunlu dosya türü için "Yüklendi" veya "Yüklenmedi" durumu açıkça gösterilir.
-- **Otomatik yükleme** - Dosyalar seçilir seçilmez yükleme başlar, standart OJS davranışıyla uyumludur.
-- **Kalıcı hata banneri** - Zorunlu dosyalar eksik olduğunda, hangi dosya türlerinin gerektiğini listeleyen kapanmayan bir hata banneri gösterilir.
-- **Bilgi banneri** - Tüm zorunlu dosya türlerini listeleyen, tamamlandığında yeşile dönen bir bilgi banneri sürekli görünür.
-- **Çift yönlü senkronizasyon** - Zorunlu panel üzerinden yüklenen dosyalar alttaki standart OJS listesinde de görüntülenir ve tam tersi. Silme işlemleri de senkronize kalır.
-- **Doğrulama atlama koruması** - Eklenti, zorunlu dosyalar eksik olduğunda gönderi ilerlemesini sıfırlar; yazarların sayfa yenileme veya doğrudan URL erişimi ile doğrulamayı atlamasını önler.
-- **Harici bağımlılık yok** - Yalnızca OJS yerleşik API'lerini ve standart tarayıcı API'lerini kullanır.
-- **Çok dilli** - İngilizce ve Türkçe çevirilerle birlikte gelir.
-
-## Gereksinimler
-
-- OJS 3.3.0 veya üzeri
-- PHP 7.4 veya üzeri
-
-## Kurulum
-
-### Yükleme ile (Önerilen)
-
-1. [Releases](../../releases) sayfasından en son `.tar.gz` sürümünü indirin.
-2. OJS'de **Ayarlar > Web Sitesi > Eklentiler > Yeni Eklenti Yükle** bölümüne gidin.
-3. `.tar.gz` dosyasını yükleyin ve kurulumu onaylayın.
-4. **Genel Eklentiler** altında eklentiyi etkinleştirin.
-
-### Manuel Kurulum
-
-1. Eklenti dosyalarını OJS kurulumunuzdaki `plugins/generic/requiredFiles/` klasörüne çıkarın.
-2. **Ayarlar > Web Sitesi > Eklentiler** bölümüne gidin.
-3. Genel Eklentiler altında "Zorunlu Gönderi Dosyaları"nı bulun ve etkinleştirin.
-
-## Yapılandırma
-
-1. Eklentiyi etkinleştirdikten sonra eklenti adının yanındaki **Ayarlar** düğmesine tıklayın.
-2. Gönderi sırasında zorunlu olması gereken makale bileşen türlerini seçin.
-3. **Kaydet**'e tıklayın.
-
-> **Not:** Ayarlarda listelenen bileşen türleri **İş Akışı > Gönderi > Bileşenler** altında yönetilir. Bu eklentiyi yapılandırmadan önce bileşen türlerini eklemek veya düzenlemek için o bölümü kullanın.
-
-## Lisans
-
-Bu eklenti GNU Genel Kamu Lisansı v3.0 ile lisanslanmıştır. Detaylar için [LICENSE](LICENSE) dosyasına bakın.
